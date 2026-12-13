@@ -19,6 +19,7 @@ const valorFormato = Intl.NumberFormat("pt-BR", {
 formulario.addEventListener("submit", function (event) {
     event.preventDefault();
     const transacao = {
+        id: Date.now(),
         descricao: descricao.value,
         valor: Number(valor.value),
         tipo: tipo.value,
@@ -44,7 +45,15 @@ formulario.addEventListener("submit", function (event) {
     coluna5.textContent = valorFormato.format(transacao.valor);
     botao.textContent = "Excluir";
 
+    botao.classList.add("exclusao");
+    botao.dataset.id = Number(transacao.id);
 
+    botao.addEventListener("click", function (clique) {
+        if (clique.target.classList.contains("exclusao")) {
+            const id = Number(clique.target.dataset.id);
+            console.log("Excluir item:", id);
+        }
+    });
 
     if (transacao.tipo === "receita") {
         coluna3.classList.add("positivo");
