@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>FinTrack | Controle Financeiro</title>
+</head>
+
+<body>
+    <header class="header">
+        <h1>FinTrack</h1>
+        <p>seu controle financeiro em um só lugar.</p>
+    </header>
+    <main class="container">
+        <section class="resumo-financeiro">
+            <h2>Resumo financeiro</h2>
+            <div class="cards-container">
+                <div class="card saldo">
+                    <h3>Saldo total</h3>
+                    <p>R$ 0,00</p>
+                </div>
+
+                <div class="card receita">
+                    <h3>Receitas</h3>
+                    <p>R$ 0,00</p>
+                </div>
+
+                <div class="card despesa">
+                    <h3>Despesas</h3>
+                    <p>R$ 0,00</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <section class="nova-transacao">
+                <h2>Nova transação</h2>
+                <form>
+                    <label for="descricao">Descrição</label>
+                    <input type="text" id="descricao" name="descricao" required>
+
+                    <label for="valor">Valor</label>
+                    <input type="number" id="valor" name="valor" min="0.01" step="0.01" required>
+
+                    <label for="tipo">Tipo</label>
+                    <select name="tipo" id="tipo" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+
+                    <label for="categoria">Categoria</label>
+                    <select name="categoria" id="categoria" required>
+                        <option value="">Selecione a categoria</option>
+                        <option value="salario">Salário</option>
+                        <option value="alimentacao">Alimentação</option>
+                        <option value="transporte">Transporte</option>
+                        <option value="moradia">Moradia</option>
+                        <option value="lazer">Lazer</option>
+                        <option value="outros">Outros</option>
+                    </select>
+
+                    <label for="data">Data</label>
+                    <input type="date" id="data" required>
+
+                    <button type="submit" id="add-transacao" name="add-transacao"> Adicionar transação </button>
+                </form>
+            </section>
+
+            <section class="visao-financeira">
+                <h2>Visão Financeira</h2>
+                <canvas id="grafico-financeiro"></canvas>
+            </section>
+        </div>
+
+        <section class="historico-transacoes">
+            <h2>
+                Histórico de transações
+            </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Categoria</th>
+                        <th>Tipo</th>
+                        <th>Data</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <p>FinTrack © 2026</p>
+        <p>Desenvolvido por wonderful</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
