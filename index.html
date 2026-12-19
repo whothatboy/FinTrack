@@ -4,101 +4,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="description" content="FinTrack: acompanhe suas receitas, despesas e saldo financeiro em um só lugar.">
     <link rel="stylesheet" href="style.css">
     <title>FinTrack | Controle Financeiro</title>
 </head>
 
 <body>
     <header class="header">
-        <h1>FinTrack</h1>
-        <p>seu controle financeiro em um só lugar.</p>
+        <div class="header-content">
+            <p class="header-eyebrow">CONTROLE FINANCEIRO PESSOAL</p>
+            <h1>FinTrack</h1>
+            <p>Seu controle financeiro em um só lugar.</p>
+        </div>
     </header>
+
     <main class="container">
-        <section class="resumo-financeiro">
-            <h2>Resumo financeiro</h2>
+        <section class="resumo-financeiro" aria-labelledby="titulo-resumo">
+            <div class="section-heading">
+                <div>
+                    <p class="section-eyebrow">VISÃO GERAL</p>
+                    <h2 id="titulo-resumo">Resumo financeiro</h2>
+                </div>
+            </div>
+
             <div class="cards-container">
-                <div class="card saldo">
+                <article class="card saldo">
                     <h3>Saldo total</h3>
                     <p>R$ 0,00</p>
-                </div>
+                </article>
 
-                <div class="card receita">
+                <article class="card receita">
                     <h3>Receitas</h3>
                     <p>R$ 0,00</p>
-                </div>
+                </article>
 
-                <div class="card despesa">
+                <article class="card despesa">
                     <h3>Despesas</h3>
                     <p>R$ 0,00</p>
-                </div>
+                </article>
             </div>
         </section>
 
         <div class="dashboard-grid">
-            <section class="nova-transacao">
-                <h2>Nova transação</h2>
-                <form>
-                    <label for="descricao">Descrição</label>
-                    <input type="text" id="descricao" name="descricao" required>
+            <section class="painel nova-transacao" aria-labelledby="titulo-nova-transacao">
+                <p class="section-eyebrow">MOVIMENTAÇÃO</p>
+                <h2 id="titulo-nova-transacao">Nova transação</h2>
 
-                    <label for="valor">Valor</label>
-                    <input type="number" id="valor" name="valor" min="0.01" step="0.01" required>
+                <form id="form-transacao">
+                    <div class="campo">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao" name="descricao" placeholder="Ex.: Salário, mercado..." maxlength="80" required>
+                    </div>
 
-                    <label for="tipo">Tipo</label>
-                    <select name="tipo" id="tipo" required>
-                        <option value="">Selecione o tipo</option>
-                        <option value="receita">Receita</option>
-                        <option value="despesa">Despesa</option>
-                    </select>
+                    <div class="campo">
+                        <label for="valor">Valor (R$)</label>
+                        <input type="number" id="valor" name="valor" min="0.01" step="0.01" placeholder="0,00" required>
+                    </div>
 
-                    <label for="categoria">Categoria</label>
-                    <select name="categoria" id="categoria" required>
-                        <option value="">Selecione a categoria</option>
-                        <option value="salario">Salário</option>
-                        <option value="alimentacao">Alimentação</option>
-                        <option value="transporte">Transporte</option>
-                        <option value="moradia">Moradia</option>
-                        <option value="lazer">Lazer</option>
-                        <option value="outros">Outros</option>
-                    </select>
+                    <div class="campo">
+                        <label for="tipo">Tipo</label>
+                        <select name="tipo" id="tipo" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="receita">Receita</option>
+                            <option value="despesa">Despesa</option>
+                        </select>
+                    </div>
 
-                    <label for="data">Data</label>
-                    <input type="date" id="data" required>
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+                        <select name="categoria" id="categoria" required>
+                            <option value="">Selecione a categoria</option>
+                            <option value="salario">Salário</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="moradia">Moradia</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
 
-                    <button type="submit" id="add-transacao" name="add-transacao"> Adicionar transação </button>
+                    <div class="campo campo-data">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" name="data" required>
+                    </div>
+
+                    <button type="submit" class="botao-principal">Adicionar transação</button>
                 </form>
+                <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
             </section>
 
-            <section class="visao-financeira">
-                <h2>Visão Financeira</h2>
-                <canvas id="grafico-financeiro"></canvas>
+            <section class="painel visao-financeira" aria-labelledby="titulo-visao-financeira">
+                <p class="section-eyebrow">ACOMPANHAMENTO</p>
+                <h2 id="titulo-visao-financeira">Visão financeira</h2>
+                <p class="chart-caption">Comparativo entre o total de receitas e despesas.</p>
+                <canvas id="grafico-financeiro" role="img" aria-label="Gráfico comparativo de receitas e despesas">
+                    Seu navegador não suporta o elemento canvas.
+                </canvas>
             </section>
         </div>
 
-        <section class="historico-transacoes">
-            <h2>
-                Histórico de transações
-            </h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Descrição</th>
-                        <th>Categoria</th>
-                        <th>Tipo</th>
-                        <th>Data</th>
-                        <th>Valor</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
+        <section class="painel historico-transacoes" aria-labelledby="titulo-historico">
+            <div class="history-heading">
+                <div>
+                    <p class="section-eyebrow">SUAS MOVIMENTAÇÕES</p>
+                    <h2 id="titulo-historico">Histórico de transações</h2>
+                </div>
+                <span class="history-note">Mais recentes primeiro</span>
+            </div>
 
-                <tbody>
-
-                </tbody>
-
-            </table>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Descrição</th>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Data</th>
+                            <th scope="col">Valor</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-transacoes"></tbody>
+                </table>
+            </div>
         </section>
-
-
     </main>
 
     <footer class="footer">

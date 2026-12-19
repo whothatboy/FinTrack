@@ -1,21 +1,19 @@
 /* ==============================
-   01. VARIÁVEIS
+   01. VARIÁVEIS E RESET
 ============================== */
 
 :root {
     --background: #0F172A;
     --card: #1E293B;
     --primary: #8B5CF6;
+    --primary-hover: #7C3AED;
     --receita: #22C55E;
     --despesa: #EF4444;
     --text: #F8FAFC;
     --second-text: #94A3B8;
     --border: #334155;
+    --input: #111C31;
 }
-
-/* ==============================
-   02. RESET CSS
-============================== */
 
 * {
     box-sizing: border-box;
@@ -23,98 +21,143 @@
     padding: 0;
 }
 
-/* ==============================
-   03. CONFIGURAÇÕES GLOBAIS
-============================== */
-
 body {
-    background-color: var(--background);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
     line-height: 1.5;
 }
 
+button,
+input,
+select {
+    font: inherit;
+}
+
 /* ==============================
-   04. HEADER
+   02. CABEÇALHO
 ============================== */
 
 .header {
-    background-color: var(--card);
+    padding: 34px 20px;
     text-align: center;
-    padding: 30px 20px;
+    background: var(--card);
     border-bottom: 1px solid var(--border);
 }
 
-.header h1 {
-    color: var(--primary);
-    font-size: 36px;
-    font-weight: 700;
-    margin-bottom: 8px;
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-.header p {
+.header-eyebrow,
+.section-eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.header h1 {
+    margin: 4px 0 5px;
+    color: var(--primary);
+    font-size: clamp(30px, 5vw, 38px);
+    font-weight: 800;
+}
+
+.header-content > p:last-child {
     color: var(--second-text);
-    font-size: 16px;
+    font-size: 15px;
 }
 
 /* ==============================
-   05. LAYOUT PRINCIPAL
+   03. ESTRUTURA PRINCIPAL
 ============================== */
 
 .container {
-    max-width: 1200px;
+    width: min(1200px, 100%);
     margin: 0 auto;
-    padding: 30px 20px;
+    padding: 34px 22px 42px;
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 30px;
 }
 
+h2 {
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+.section-eyebrow {
+    margin-bottom: 5px;
+}
+
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: 20px;
+    align-items: stretch;
+}
+
+.painel {
+    min-width: 0;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
 /* ==============================
-   06. RESUMO FINANCEIRO
+   04. CARDS DO RESUMO
 ============================== */
 
 .resumo-financeiro h2 {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .card {
-    background-color: var(--card);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
+    min-width: 0;
+    padding: 23px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
 .card h3 {
     color: var(--second-text);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .card p {
-    color: var(--text);
-    font-size: 28px;
+    overflow-wrap: anywhere;
+    font-size: clamp(20px, 2.4vw, 27px);
     font-weight: 700;
 }
 
 .saldo p {
     color: var(--text);
+}
+
+.saldo p.positivo {
+    color: var(--receita);
+}
+
+.saldo p.negativo {
+    color: var(--despesa);
 }
 
 .receita p {
@@ -126,159 +169,289 @@ body {
 }
 
 /* ==============================
-   07. ESTILOS COMPARTILHADOS
-============================== */
-
-.nova-transacao,
-.visao-financeira,
-.historico-transacoes {
-    background-color: var(--card);
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-}
-
-/* ==============================
-   08. FORMULÁRIO DE TRANSAÇÕES
+   05. FORMULÁRIO
 ============================== */
 
 .nova-transacao form {
+    margin-top: 19px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.campo {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
+    gap: 7px;
 }
 
-.nova-transacao label {
+.campo label {
     color: var(--second-text);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.nova-transacao input,
-.nova-transacao select {
-    background-color: var(--background);
+.campo input,
+.campo select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
     color: var(--text);
+    background: var(--input);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 12px;
     font-size: 14px;
-    width: 100%;
 }
 
-.nova-transacao input[type="date"] {
+.campo input::placeholder {
+    color: #64748B;
+}
+
+.campo input[type="date"] {
     color-scheme: dark;
 }
 
-.nova-transacao input:focus,
-.nova-transacao select:focus {
+.campo input:focus,
+.campo select:focus {
     border-color: var(--primary);
     outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
-/* Botão de envio */
-
-.nova-transacao button {
-    background-color: var(--primary);
-    color: var(--background);
-    border: none;
-    border-radius: 8px;
-    padding: 14px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: filter 0.3s ease;
+.campo-data,
+.botao-principal {
+    grid-column: 1 / -1;
 }
 
-.nova-transacao button:hover {
-    filter: brightness(1.15);
+.botao-principal {
+    min-height: 46px;
+    margin-top: 3px;
+    padding: 12px 16px;
+    color: white;
+    background: var(--primary);
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.botao-principal:hover {
+    background: var(--primary-hover);
+}
+
+.botao-principal:active {
+    transform: translateY(1px);
+}
+
+.botao-principal:focus-visible,
+.botao-excluir:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.mensagem {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.mensagem:empty {
+    display: none;
+}
+
+.mensagem[data-tipo="sucesso"] {
+    color: var(--receita);
+}
+
+.mensagem[data-tipo="erro"] {
+    color: var(--despesa);
+}
+
+.mensagem[data-tipo="aviso"] {
+    color: #FBBF24;
 }
 
 /* ==============================
-   09. VISÃO FINANCEIRA
+   06. GRÁFICO
 ============================== */
+
+.chart-caption {
+    margin-top: 7px;
+    color: var(--second-text);
+    font-size: 13px;
+}
 
 .visao-financeira canvas {
     display: block;
     width: 100%;
-    max-height: 300px;
-    margin-top: 20px;
+    height: 265px;
+    margin-top: 13px;
 }
 
 /* ==============================
-   10. HISTÓRICO DE TRANSAÇÕES
+   07. HISTÓRICO E TABELA
 ============================== */
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+}
+
+.history-note {
+    color: var(--second-text);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.table-wrapper {
+    width: 100%;
+    margin-top: 19px;
+    overflow-x: auto;
+}
 
 .historico-transacoes table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 14px;
+    font-size: 13px;
+    text-align: left;
 }
 
 .historico-transacoes th {
+    padding: 13px 12px;
     color: var(--second-text);
-    font-weight: 600;
-    text-align: left;
-    padding: 12px;
     border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .historico-transacoes td {
-    color: var(--text);
-    padding: 12px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+    white-space: nowrap;
+}
+
+.historico-transacoes tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 .historico-transacoes tbody tr:hover {
-    background-color: var(--background);
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.historico-transacoes .positivo {
+    color: var(--receita);
+    font-weight: 700;
+}
+
+.historico-transacoes .negativo {
+    color: var(--despesa);
+    font-weight: 700;
+}
+
+.empty-state {
+    padding: 28px 12px !important;
+    color: var(--second-text);
+    text-align: center;
+    white-space: normal !important;
+}
+
+.botao-excluir {
+    padding: 7px 10px;
+    color: #FCA5A5;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 160ms ease;
+}
+
+.botao-excluir:hover {
+    background: rgba(239, 68, 68, 0.2);
 }
 
 /* ==============================
-   11. FOOTER
+   08. RODAPÉ
 ============================== */
 
 .footer {
-    background-color: var(--card);
-    color: var(--second-text);
-    text-align: center;
     padding: 20px;
+    color: var(--second-text);
+    background: var(--card);
     border-top: 1px solid var(--border);
-    font-size: 14px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer p + p {
+    margin-top: 3px;
 }
 
 /* ==============================
-   12. RESPONSIVIDADE
+   09. RESPONSIVIDADE
 ============================== */
 
-@media (max-width: 768px) {
+@media (max-width: 850px) {
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
 
-    .cards-container {
-        grid-template-columns: 1fr;
-        gap: 15px;
+    .visao-financeira canvas {
+        height: 230px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 27px 16px;
     }
 
-    .historico-transacoes {
-        overflow-x: auto;
+    .container {
+        padding: 25px 15px 32px;
+        gap: 23px;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .card p {
+        font-size: 24px;
+    }
+
+    .painel {
+        padding: 19px 16px;
+    }
+
+    .nova-transacao form {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-data,
+    .botao-principal {
+        grid-column: auto;
+    }
+
+    .history-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 5px;
     }
 
     .historico-transacoes table {
-        min-width: 600px;
+        min-width: 650px;
     }
-}
-
-.positivo {
-    color: var(--receita);
-    font-weight: 600;
-}
-
-.negativo {
-    color: var(--despesa);
-    font-weight: 600;
 }
