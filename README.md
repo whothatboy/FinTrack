@@ -17,7 +17,10 @@ Aplicação web para registrar receitas e despesas, acompanhar o saldo e visuali
 - Formatação de valores em Real brasileiro (BRL).
 - Datas exibidas no padrão brasileiro (DD/MM/AAAA).
 - Identificação visual de receitas e despesas.
-- Gráfico comparativo desenhado com a Canvas API.
+- Seletor de mês para os cards e os gastos por categoria.
+- Comparação de receitas e despesas com o mês anterior.
+- Gráfico de gastos por categoria e gráfico mensal de receitas e despesas, desenhados em SVG.
+- Busca por descrição ou categoria e filtros por tipo e categoria.
 - Persistência dos registros no LocalStorage.
 - Interface responsiva para telas menores.
 
@@ -27,7 +30,7 @@ Aplicação web para registrar receitas e despesas, acompanhar o saldo e visuali
 2. Mantenha `index.html`, `style.css` e `script.js` na mesma pasta.
 3. Abra `index.html` no navegador. Para desenvolvimento, também é possível utilizar a extensão Live Server do Visual Studio Code.
 
-Não é necessário instalar dependências nesta versão.
+Não é necessário instalar dependências nesta versão. A fonte Manrope vem do Google Fonts; sem internet, a interface usa a fonte do sistema.
 
 ## Estrutura dos arquivos
 
@@ -54,7 +57,7 @@ Cada movimentação é representada por um objeto JavaScript com esta estrutura:
 }
 ```
 
-As transações são mantidas em um Array chamado `transacoes`. Quando o usuário cadastra ou exclui um registro, a aplicação atualiza o Array, grava seu conteúdo no LocalStorage e redesenha a tabela, os cards e o gráfico.
+As transações são mantidas em um Array chamado `transacoes`. Quando o usuário cadastra ou exclui um registro, a aplicação atualiza o Array, grava seu conteúdo no LocalStorage e redesenha a tabela, os cards e os gráficos.
 
 A data é guardada como texto no padrão `AAAA-MM-DD`. Isso evita conversões de fuso horário desnecessárias para uma informação que vem de um campo `input type="date"`.
 
@@ -70,10 +73,12 @@ O arquivo `script.js` foi dividido em blocos por responsabilidade:
 | Armazenamento local | Carregar e salvar transações no navegador |
 | Cadastro | Validar os campos e adicionar uma movimentação |
 | Exclusão | Encontrar e remover uma transação pelo ID |
-| Renderização | Construir novamente as linhas da tabela |
-| Cálculos | Somar receitas, despesas e calcular o saldo |
-| Gráfico | Desenhar o comparativo no elemento Canvas |
-| Atualização geral | Sincronizar tabela, cards e gráfico |
+| Componentes visuais | Criar ícones, itens de lista e dicas dos gráficos |
+| Cálculos | Somar receitas e despesas por período e ordenar por data |
+| Resumo financeiro | Preencher os cards e comparar com o mês anterior |
+| Gráficos | Desenhar em SVG os gastos por categoria e os totais por mês |
+| Listas | Construir a lista recente e a tabela com busca e filtros |
+| Atualização geral e navegação | Sincronizar a interface e alternar entre as telas |
 | Eventos e inicialização | Conectar os eventos e preparar a interface |
 
 ## Armazenamento atual e limitações

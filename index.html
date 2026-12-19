@@ -4,137 +4,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0F172A">
+    <meta name="theme-color" content="#FFFFFF">
     <meta name="description" content="FinTrack: acompanhe suas receitas, despesas e saldo financeiro em um só lugar.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A6CF0'/%3E%3Cpath d='M10 23V10h13M10 17h8' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
     <link rel="stylesheet" href="style.css">
     <title>FinTrack | Controle Financeiro</title>
 </head>
 
 <body>
-    <header class="header">
-        <div class="header-content">
-            <p class="header-eyebrow">CONTROLE FINANCEIRO PESSOAL</p>
-            <h1>FinTrack</h1>
-            <p>Seu controle financeiro em um só lugar.</p>
-        </div>
-    </header>
+    <!-- Ícones reutilizados com <use href="#i-nome"> -->
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-painel" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+        <symbol id="i-lista" viewBox="0 0 24 24"><path d="M4 8h15m-3.5-3.5L19 8l-3.5 3.5M20 16H5m3.5-3.5L5 16l3.5 3.5"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-anterior" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+        <symbol id="i-proximo" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+        <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v5M13.5 11v5"/></symbol>
+        <symbol id="i-carteira" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7a2 2 0 0 0 2 2h14v10H6a2 2 0 0 1-2-2zM16 14h.01"/></symbol>
+        <symbol id="i-entrada" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+        <symbol id="i-saida" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></symbol>
+        <symbol id="i-resultado" viewBox="0 0 24 24"><path d="m4 18 6-6 3.5 3.5L20 9M15 8.5h5v5"/></symbol>
+        <symbol id="i-alimentacao" viewBox="0 0 24 24"><path d="M7 4v16M4.5 4v4.5a2.5 2.5 0 0 0 5 0V4M17 20v-6c-2 0-2.5-2-2.5-4.5S15.5 4 17 4z"/></symbol>
+        <symbol id="i-transporte" viewBox="0 0 24 24"><path d="M4 16v-4l2-5.5h12l2 5.5v4zM4 12h16M6 16v2.5M18 16v2.5"/></symbol>
+        <symbol id="i-moradia" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+        <symbol id="i-lazer" viewBox="0 0 24 24"><path d="M4 7h16v3.5a1.5 1.5 0 0 0 0 3V17H4v-3.5a1.5 1.5 0 0 0 0-3zM14 7v10"/></symbol>
+        <symbol id="i-salario" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V5h6v3M4 13h16"/></symbol>
+        <symbol id="i-outros" viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8 8h.01"/></symbol>
+    </svg>
 
-    <main class="container">
-        <section class="resumo-financeiro" aria-labelledby="titulo-resumo">
-            <div class="section-heading">
-                <div>
-                    <p class="section-eyebrow">VISÃO GERAL</p>
-                    <h2 id="titulo-resumo">Resumo financeiro</h2>
+    <div class="app">
+        <aside class="lateral">
+            <a class="marca" href="#visao-geral">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="8"/>
+                    <path d="M10 23V10h13M10 17h8"/>
+                </svg>
+                <span>FinTrack</span>
+            </a>
+
+            <label class="busca">
+                <svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg>
+                <span class="oculto">Buscar transações</span>
+                <input type="search" id="busca" placeholder="Buscar transação" autocomplete="off">
+            </label>
+
+            <nav class="menu" aria-label="Principal">
+                <a href="#visao-geral"><svg class="icone" aria-hidden="true"><use href="#i-painel"/></svg>Visão geral</a>
+                <a href="#transacoes"><svg class="icone" aria-hidden="true"><use href="#i-lista"/></svg>Transações</a>
+            </nav>
+
+            <div class="chamada">
+                <h2>Comprou ou recebeu?</h2>
+                <p>Registre na hora e mantenha seu saldo em dia.</p>
+                <button type="button" data-abrir-formulario>Nova transação</button>
+            </div>
+        </aside>
+
+        <div class="conteudo">
+            <main data-tela="visao-geral">
+                <header class="topo">
+                    <div>
+                        <h1>Olá! 👋</h1>
+                        <p>Seu controle financeiro em um só lugar.</p>
+                    </div>
+                    <div class="seletor-mes" role="group" aria-label="Mês exibido">
+                        <button type="button" class="botao-redondo" id="mes-anterior" aria-label="Mês anterior"><svg class="icone" aria-hidden="true"><use href="#i-anterior"/></svg></button>
+                        <strong id="mes-atual" aria-live="polite"></strong>
+                        <button type="button" class="botao-redondo" id="mes-seguinte" aria-label="Próximo mês"><svg class="icone" aria-hidden="true"><use href="#i-proximo"/></svg></button>
+                    </div>
+                </header>
+
+                <div class="painel-grade">
+                    <section class="cards" aria-label="Resumo financeiro">
+                        <article class="cartao card">
+                            <span class="card-icone"><svg class="icone" aria-hidden="true"><use href="#i-carteira"/></svg></span>
+                            <h2>Saldo total</h2>
+                            <p class="card-valor" id="saldo-total"></p>
+                            <p class="card-nota" id="saldo-nota"></p>
+                        </article>
+                        <article class="cartao card">
+                            <span class="card-icone"><svg class="icone" aria-hidden="true"><use href="#i-saida"/></svg></span>
+                            <h2>Despesas do mês</h2>
+                            <p class="card-valor" id="total-despesas"></p>
+                            <p class="card-nota" id="despesas-nota"></p>
+                        </article>
+                        <article class="cartao card">
+                            <span class="card-icone"><svg class="icone" aria-hidden="true"><use href="#i-entrada"/></svg></span>
+                            <h2>Receitas do mês</h2>
+                            <p class="card-valor" id="total-receitas"></p>
+                            <p class="card-nota" id="receitas-nota"></p>
+                        </article>
+                        <article class="cartao card">
+                            <span class="card-icone"><svg class="icone" aria-hidden="true"><use href="#i-resultado"/></svg></span>
+                            <h2>Resultado do mês</h2>
+                            <p class="card-valor" id="resultado-mes"></p>
+                            <p class="card-nota" id="resultado-nota"></p>
+                        </article>
+                    </section>
+
+                    <section class="cartao gastos" aria-labelledby="titulo-gastos">
+                        <h2 id="titulo-gastos">Gastos por categoria</h2>
+                        <div id="grafico-categorias"></div>
+                        <ul id="lista-categorias"></ul>
+                    </section>
+
+                    <section class="cartao estatisticas" aria-labelledby="titulo-estatisticas">
+                        <h2 id="titulo-estatisticas">Receitas e despesas</h2>
+                        <p class="legenda">
+                            <span><i class="cor-receita"></i>Receitas</span>
+                            <span><i class="cor-despesa"></i>Despesas</span>
+                        </p>
+                        <div id="grafico-mensal"></div>
+                    </section>
+
+                    <section class="cartao recentes" aria-labelledby="titulo-recentes">
+                        <div class="cartao-topo">
+                            <h2 id="titulo-recentes">Transações recentes</h2>
+                            <a href="#transacoes">Ver todas</a>
+                        </div>
+                        <ul id="lista-recentes"></ul>
+                    </section>
                 </div>
-            </div>
+            </main>
 
-            <div class="cards-container">
-                <article class="card saldo">
-                    <h3>Saldo total</h3>
-                    <p>R$ 0,00</p>
-                </article>
+            <main data-tela="transacoes" hidden>
+                <header class="topo">
+                    <div>
+                        <h1>Transações</h1>
+                        <p id="contagem-transacoes" aria-live="polite"></p>
+                    </div>
+                    <div class="filtros">
+                        <label><span class="oculto">Filtrar por tipo</span>
+                            <select id="filtro-tipo">
+                                <option value="">Todos os tipos</option>
+                                <option value="receita">Receitas</option>
+                                <option value="despesa">Despesas</option>
+                            </select>
+                        </label>
+                        <label><span class="oculto">Filtrar por categoria</span>
+                            <select id="filtro-categoria">
+                                <option value="">Todas as categorias</option>
+                            </select>
+                        </label>
+                    </div>
+                </header>
 
-                <article class="card receita">
-                    <h3>Receitas</h3>
-                    <p>R$ 0,00</p>
-                </article>
+                <section class="cartao historico" aria-label="Histórico de transações">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Descrição</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Data</th>
+                                <th scope="col" class="numero">Valor</th>
+                                <th scope="col"><span class="oculto">Ações</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-transacoes"></tbody>
+                    </table>
+                </section>
+            </main>
 
-                <article class="card despesa">
-                    <h3>Despesas</h3>
-                    <p>R$ 0,00</p>
-                </article>
-            </div>
-        </section>
+            <footer class="rodape">FinTrack © 2026 · Desenvolvido por wonderful</footer>
+        </div>
+    </div>
 
-        <div class="dashboard-grid">
-            <section class="painel nova-transacao" aria-labelledby="titulo-nova-transacao">
-                <p class="section-eyebrow">MOVIMENTAÇÃO</p>
+    <button type="button" class="botao-flutuante" data-abrir-formulario aria-label="Nova transação">
+        <svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg>
+    </button>
+
+    <dialog id="janela-transacao" aria-labelledby="titulo-nova-transacao">
+        <form id="form-transacao" novalidate>
+            <div class="cartao-topo">
                 <h2 id="titulo-nova-transacao">Nova transação</h2>
+                <button type="button" class="botao-redondo" id="fechar-formulario" aria-label="Fechar"><svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg></button>
+            </div>
 
-                <form id="form-transacao">
-                    <div class="campo">
-                        <label for="descricao">Descrição</label>
-                        <input type="text" id="descricao" name="descricao" placeholder="Ex.: Salário, mercado..." maxlength="80" required>
-                    </div>
+            <fieldset class="tipo">
+                <legend class="oculto">Tipo</legend>
+                <label><input type="radio" name="tipo" value="despesa" checked><span>Despesa</span></label>
+                <label><input type="radio" name="tipo" value="receita"><span>Receita</span></label>
+            </fieldset>
 
-                    <div class="campo">
-                        <label for="valor">Valor (R$)</label>
-                        <input type="number" id="valor" name="valor" min="0.01" step="0.01" placeholder="0,00" required>
-                    </div>
-
-                    <div class="campo">
-                        <label for="tipo">Tipo</label>
-                        <select name="tipo" id="tipo" required>
-                            <option value="">Selecione o tipo</option>
-                            <option value="receita">Receita</option>
-                            <option value="despesa">Despesa</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label for="categoria">Categoria</label>
-                        <select name="categoria" id="categoria" required>
-                            <option value="">Selecione a categoria</option>
-                            <option value="salario">Salário</option>
-                            <option value="alimentacao">Alimentação</option>
-                            <option value="transporte">Transporte</option>
-                            <option value="moradia">Moradia</option>
-                            <option value="lazer">Lazer</option>
-                            <option value="outros">Outros</option>
-                        </select>
-                    </div>
-
-                    <div class="campo campo-data">
-                        <label for="data">Data</label>
-                        <input type="date" id="data" name="data" required>
-                    </div>
-
-                    <button type="submit" class="botao-principal">Adicionar transação</button>
-                </form>
-                <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
-            </section>
-
-            <section class="painel visao-financeira" aria-labelledby="titulo-visao-financeira">
-                <p class="section-eyebrow">ACOMPANHAMENTO</p>
-                <h2 id="titulo-visao-financeira">Visão financeira</h2>
-                <p class="chart-caption">Comparativo entre o total de receitas e despesas.</p>
-                <canvas id="grafico-financeiro" role="img" aria-label="Gráfico comparativo de receitas e despesas">
-                    Seu navegador não suporta o elemento canvas.
-                </canvas>
-            </section>
-        </div>
-
-        <section class="painel historico-transacoes" aria-labelledby="titulo-historico">
-            <div class="history-heading">
-                <div>
-                    <p class="section-eyebrow">SUAS MOVIMENTAÇÕES</p>
-                    <h2 id="titulo-historico">Histórico de transações</h2>
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" placeholder="Ex.: Salário, mercado..." maxlength="80" autocomplete="off" autofocus>
+            </div>
+            <div class="campo-duplo">
+                <div class="campo">
+                    <label for="valor">Valor (R$)</label>
+                    <input type="number" id="valor" name="valor" min="0.01" step="0.01" placeholder="0,00" inputmode="decimal">
                 </div>
-                <span class="history-note">Mais recentes primeiro</span>
+                <div class="campo">
+                    <label for="data">Data</label>
+                    <input type="date" id="data" name="data">
+                </div>
+            </div>
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+                <select name="categoria" id="categoria">
+                    <option value="">Selecione a categoria</option>
+                </select>
             </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Descrição</th>
-                            <th scope="col">Categoria</th>
-                            <th scope="col">Tipo</th>
-                            <th scope="col">Data</th>
-                            <th scope="col">Valor</th>
-                            <th scope="col">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="lista-transacoes"></tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+            <p class="erro" id="erro-formulario" role="alert"></p>
+            <button type="submit" class="botao-principal">Adicionar transação</button>
+        </form>
+    </dialog>
 
-    <footer class="footer">
-        <p>FinTrack © 2026</p>
-        <p>Desenvolvido por wonderful</p>
-    </footer>
+    <div id="dica" class="dica" hidden></div>
+    <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
 
     <script src="script.js"></script>
 </body>

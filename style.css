@@ -3,16 +3,22 @@
 ============================== */
 
 :root {
-    --background: #0F172A;
-    --card: #1E293B;
-    --primary: #8B5CF6;
-    --primary-hover: #7C3AED;
-    --receita: #22C55E;
-    --despesa: #EF4444;
-    --text: #F8FAFC;
-    --second-text: #94A3B8;
-    --border: #334155;
-    --input: #111C31;
+    --fundo: #F1F3F5;
+    --cartao: #FFFFFF;
+    --primaria: #0A6CF0;
+    --primaria-escura: #0758C7;
+    --primaria-suave: #EDF5FF;
+    --texto: #14181F;
+    --texto-2: #5A6472;
+    --borda: #E4E8ED;
+    --positivo: #0B7F45;
+    --negativo: #C9302C;
+
+    /* As cores das categorias ficam no script.js */
+    --grafico-receita: #0A7CFF;
+    --grafico-despesa: #6DB3FF;
+
+    --raio: 14px;
 }
 
 * {
@@ -21,173 +27,737 @@
     padding: 0;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Manrope, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
     line-height: 1.5;
 }
 
 button,
 input,
 select {
+    color: inherit;
     font: inherit;
 }
 
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+}
+
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+.icone {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* ==============================
-   02. CABEÇALHO
+   02. ESTRUTURA E MENU LATERAL
 ============================== */
 
-.header {
-    padding: 34px 20px;
-    text-align: center;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+.app {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
 }
 
-.header-content {
-    max-width: 1200px;
-    margin: 0 auto;
+.lateral {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--cartao);
 }
 
-.header-eyebrow,
-.section-eyebrow {
-    color: var(--primary);
-    font-size: 11px;
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: 1.5px;
 }
 
-.header h1 {
-    margin: 4px 0 5px;
-    color: var(--primary);
-    font-size: clamp(30px, 5vw, 38px);
-    font-weight: 800;
+.marca svg {
+    width: 34px;
+    height: 34px;
 }
 
-.header-content > p:last-child {
-    color: var(--second-text);
+.marca rect {
+    fill: var(--primaria);
+}
+
+.marca path {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 3.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.busca {
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto-2);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.busca:focus-within {
+    border-color: var(--primaria);
+    box-shadow: 0 0 0 3px var(--primaria-suave);
+}
+
+.busca input {
+    width: 100%;
+    min-width: 0;
+    color: var(--texto);
+    background: none;
+    border: 0;
+    outline: 0;
+}
+
+.busca input::placeholder {
+    color: var(--texto-2);
+}
+
+.menu {
+    display: grid;
+    gap: 6px;
+}
+
+.menu a {
+    min-height: 42px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    background: var(--fundo);
+}
+
+.menu a[aria-current="page"] {
+    color: var(--primaria);
+    background: var(--primaria-suave);
+    border-color: #D6E7FF;
+    font-weight: 600;
+}
+
+.chamada {
+    margin-top: auto;
+    padding: 18px;
+    color: #FFFFFF;
+    background: var(--primaria);
+    border-radius: var(--raio);
+}
+
+.chamada h2 {
     font-size: 15px;
 }
 
-/* ==============================
-   03. ESTRUTURA PRINCIPAL
-============================== */
+.chamada p {
+    margin: 6px 0 14px;
+    font-size: 13px;
+}
 
-.container {
-    width: min(1200px, 100%);
+.chamada button {
+    min-height: 40px;
+    padding: 0 16px;
+    color: var(--texto);
+    background: #FFFFFF;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.chamada button:hover {
+    background: var(--primaria-suave);
+}
+
+.chamada button:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.conteudo {
+    min-width: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.conteudo main {
+    width: 100%;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 34px 22px 42px;
+}
+
+.topo {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
     display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid #D9DEE4;
 }
 
-h2 {
-    font-size: 21px;
-    line-height: 1.3;
+h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
 }
 
-.section-eyebrow {
-    margin-bottom: 5px;
+.topo p {
+    color: var(--texto-2);
 }
 
-.dashboard-grid {
+.seletor-mes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.seletor-mes strong {
+    min-width: 152px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.botao-redondo {
+    width: 42px;
+    height: 42px;
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 20px;
-    align-items: stretch;
+    place-items: center;
+    background: var(--cartao);
+    border: 0;
+    border-radius: 50%;
 }
 
-.painel {
-    min-width: 0;
-    padding: 25px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+.botao-redondo:hover {
+    color: var(--primaria);
+    background: var(--primaria-suave);
+}
+
+.rodape {
+    margin-top: auto;
+    padding-top: 24px;
+    color: var(--texto-2);
+    font-size: 12px;
+    text-align: center;
 }
 
 /* ==============================
-   04. CARDS DO RESUMO
+   03. CARTÕES DA VISÃO GERAL
 ============================== */
 
-.resumo-financeiro h2 {
-    margin-bottom: 18px;
-}
-
-.cards-container {
+.painel-grade {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    gap: 16px;
 }
 
-.card {
+.cartao {
     min-width: 0;
-    padding: 23px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    padding: 20px;
+    background: var(--cartao);
+    border-radius: var(--raio);
 }
 
-.card h3 {
-    color: var(--second-text);
+.cartao > h2,
+.cartao-topo h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.cartao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cartao-topo a {
+    padding: 4px 0;
+    color: var(--primaria);
     font-size: 13px;
     font-weight: 600;
 }
 
-.card p {
-    overflow-wrap: anywhere;
-    font-size: clamp(20px, 2.4vw, 27px);
+.cartao-topo a:hover {
+    text-decoration: underline;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.card-icone,
+.item-icone {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--primaria);
+    background: var(--primaria-suave);
+    border: 1px solid #DCEAFF;
+    border-radius: 10px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao.card > h2 {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.card-valor {
+    margin: 2px 0 8px;
+    font-size: clamp(20px, 2vw, 26px);
     font-weight: 700;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
 }
 
-.saldo p {
-    color: var(--text);
+.card-nota {
+    color: var(--texto-2);
+    font-size: 13px;
 }
 
-.saldo p.positivo {
-    color: var(--receita);
+.card-nota b {
+    margin-right: 4px;
+    font-weight: 600;
 }
 
-.saldo p.negativo {
-    color: var(--despesa);
+.bom {
+    color: var(--positivo);
 }
 
-.receita p {
-    color: var(--receita);
-}
-
-.despesa p {
-    color: var(--despesa);
+.ruim {
+    color: var(--negativo);
 }
 
 /* ==============================
-   05. FORMULÁRIO
+   04. GRÁFICOS
 ============================== */
 
-.nova-transacao form {
-    margin-top: 19px;
+.gastos {
+    display: flex;
+    flex-direction: column;
+}
+
+#grafico-categorias {
+    padding: 16px 0;
+    display: grid;
+    flex: 1;
+    place-items: center;
+}
+
+#grafico-categorias svg {
+    width: min(190px, 70%);
+}
+
+#grafico-categorias path,
+#grafico-categorias circle {
+    stroke: var(--cartao);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+#grafico-categorias :is(path, circle):hover {
+    opacity: 0.82;
+}
+
+#lista-categorias li {
+    padding: 7px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+#lista-categorias li + li {
+    border-top: 1px solid var(--borda);
+}
+
+#lista-categorias span {
+    margin-left: auto;
+    color: var(--texto-2);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+#lista-categorias b {
+    min-width: 40px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+#lista-categorias i,
+.legenda i {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+}
+
+.legenda {
+    margin: 4px 0 10px;
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.legenda span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cor-receita {
+    background: var(--grafico-receita);
+}
+
+.cor-despesa {
+    background: var(--grafico-despesa);
+}
+
+#grafico-mensal {
+    height: 260px;
+}
+
+#grafico-mensal svg {
+    display: block;
+}
+
+#grafico-mensal text {
+    fill: var(--texto-2);
+    font-size: 12px;
+}
+
+#grafico-mensal line {
+    stroke: var(--borda);
+}
+
+#grafico-mensal .linha-zero {
+    stroke: #B9C2CD;
+}
+
+#grafico-mensal .receita {
+    fill: var(--grafico-receita);
+}
+
+#grafico-mensal .despesa {
+    fill: var(--grafico-despesa);
+}
+
+#grafico-mensal .mes {
+    cursor: pointer;
+    outline: none;
+}
+
+#grafico-mensal .area {
+    fill: transparent;
+}
+
+#grafico-mensal .mes:hover .area,
+#grafico-mensal .mes[aria-pressed="true"] .area {
+    fill: var(--primaria-suave);
+}
+
+#grafico-mensal .mes[aria-pressed="true"] text {
+    fill: var(--texto);
+    font-weight: 700;
+}
+
+#grafico-mensal .mes:focus-visible .area {
+    stroke: var(--primaria);
+    stroke-width: 2;
+}
+
+.dica {
+    position: fixed;
+    z-index: 5;
+    padding: 9px 12px;
+    color: #FFFFFF;
+    background: var(--texto);
+    border-radius: 9px;
+    font-size: 12px;
+    pointer-events: none;
+    white-space: pre-line;
+}
+
+.vazio {
+    padding: 28px 12px;
+    color: var(--texto-2);
+    text-align: center;
+}
+
+/* ==============================
+   05. LISTAS DE TRANSAÇÕES
+============================== */
+
+.item {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-icone {
+    background: var(--cartao);
+    border-color: var(--borda);
+}
+
+.item-texto {
+    min-width: 0;
+    flex: 1;
+}
+
+.item-texto strong,
+.item-texto small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-texto strong {
+    font-weight: 600;
+}
+
+.item-texto small,
+.item-fim small {
+    color: var(--texto-2);
+    font-size: 12px;
+}
+
+.item-fim {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.item-fim small {
+    display: block;
+}
+
+.valor-transacao {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+#lista-recentes {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filtros select {
+    min-height: 42px;
+    padding: 0 12px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.historico {
+    padding: 8px 20px;
+}
+
+.historico table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+}
+
+.historico th {
+    padding: 12px 8px 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.historico td {
+    padding: 12px 8px 12px 0;
+    border-top: 1px solid var(--borda);
+}
+
+.historico th:nth-child(1) {
+    width: 44%;
+}
+
+.historico th:last-child {
+    width: 52px;
+}
+
+.historico .numero {
+    text-align: right;
+}
+
+.historico td:last-child {
+    padding-right: 0;
+    text-align: right;
+}
+
+.historico .linha-vazia td {
+    padding: 36px 12px;
+    text-align: center;
+}
+
+.botao-excluir {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    color: var(--texto-2);
+    background: none;
+    border: 0;
+    border-radius: 10px;
+}
+
+.botao-excluir:hover {
+    color: var(--negativo);
+    background: #FDEEED;
+}
+
+/* ==============================
+   06. FORMULÁRIO E MENSAGENS
+============================== */
+
+dialog {
+    width: min(440px, calc(100% - 32px));
+    margin: auto;
+    color: inherit;
+    border: 0;
+    border-radius: 18px;
+}
+
+dialog::backdrop {
+    background: rgba(16, 24, 40, 0.45);
+}
+
+dialog form {
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+}
+
+dialog .botao-redondo {
+    background: var(--fundo);
+}
+
+.tipo {
+    padding: 4px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    background: var(--fundo);
+    border: 0;
+    border-radius: 11px;
+}
+
+.tipo label {
+    position: relative;
+    cursor: pointer;
+}
+
+.tipo input {
+    position: absolute;
+    opacity: 0;
+}
+
+.tipo span {
+    min-height: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--texto-2);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.tipo input:checked + span {
+    color: var(--primaria);
+    background: var(--cartao);
+}
+
+.tipo input:focus-visible + span {
+    outline: 2px solid var(--primaria);
 }
 
 .campo {
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    display: grid;
+    gap: 6px;
 }
 
 .campo label {
-    color: var(--second-text);
     font-size: 13px;
     font-weight: 600;
 }
@@ -195,263 +765,258 @@ h2 {
 .campo input,
 .campo select {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    color: var(--text);
-    background: var(--input);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 14px;
-}
-
-.campo input::placeholder {
-    color: #64748B;
-}
-
-.campo input[type="date"] {
-    color-scheme: dark;
-}
-
-.campo input:focus,
-.campo select:focus {
-    border-color: var(--primary);
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-}
-
-.campo-data,
-.botao-principal {
-    grid-column: 1 / -1;
-}
-
-.botao-principal {
+    min-width: 0;
     min-height: 46px;
-    margin-top: 3px;
-    padding: 12px 16px;
-    color: white;
-    background: var(--primary);
+    padding: 0 12px;
+    background: var(--cartao);
+    border: 1px solid #CDD4DC;
+    border-radius: 10px;
+}
+
+.campo-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.erro {
+    color: var(--negativo);
+    font-weight: 500;
+}
+
+.erro:empty {
+    display: none;
+}
+
+.botao-principal {
+    min-height: 48px;
+    color: #FFFFFF;
+    background: var(--primaria);
     border: 0;
-    border-radius: 8px;
-    font-size: 14px;
+    border-radius: 10px;
     font-weight: 700;
-    cursor: pointer;
-    transition: background 160ms ease, transform 160ms ease;
 }
 
 .botao-principal:hover {
-    background: var(--primary-hover);
-}
-
-.botao-principal:active {
-    transform: translateY(1px);
-}
-
-.botao-principal:focus-visible,
-.botao-excluir:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
+    background: var(--primaria-escura);
 }
 
 .mensagem {
-    margin-top: 12px;
-    font-size: 13px;
+    position: fixed;
+    z-index: 6;
+    bottom: 24px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    color: #FFFFFF;
+    background: var(--texto);
+    border-radius: 11px;
+    font-weight: 500;
+    transform: translateX(-50%);
 }
 
 .mensagem:empty {
     display: none;
 }
 
-.mensagem[data-tipo="sucesso"] {
-    color: var(--receita);
-}
-
 .mensagem[data-tipo="erro"] {
-    color: var(--despesa);
+    background: var(--negativo);
 }
 
 .mensagem[data-tipo="aviso"] {
-    color: #FBBF24;
+    background: #8A5300;
+}
+
+.botao-flutuante {
+    display: none;
 }
 
 /* ==============================
-   06. GRÁFICO
+   07. RESPONSIVIDADE
 ============================== */
 
-.chart-caption {
-    margin-top: 7px;
-    color: var(--second-text);
-    font-size: 13px;
-}
-
-.visao-financeira canvas {
-    display: block;
-    width: 100%;
-    height: 265px;
-    margin-top: 13px;
-}
-
-/* ==============================
-   07. HISTÓRICO E TABELA
-============================== */
-
-.history-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 16px;
-}
-
-.history-note {
-    color: var(--second-text);
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.table-wrapper {
-    width: 100%;
-    margin-top: 19px;
-    overflow-x: auto;
-}
-
-.historico-transacoes table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    text-align: left;
-}
-
-.historico-transacoes th {
-    padding: 13px 12px;
-    color: var(--second-text);
-    border-bottom: 1px solid var(--border);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.historico-transacoes td {
-    padding: 14px 12px;
-    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
-    white-space: nowrap;
-}
-
-.historico-transacoes tbody tr:last-child td {
-    border-bottom: 0;
-}
-
-.historico-transacoes tbody tr:hover {
-    background: rgba(15, 23, 42, 0.55);
-}
-
-.historico-transacoes .positivo {
-    color: var(--receita);
-    font-weight: 700;
-}
-
-.historico-transacoes .negativo {
-    color: var(--despesa);
-    font-weight: 700;
-}
-
-.empty-state {
-    padding: 28px 12px !important;
-    color: var(--second-text);
-    text-align: center;
-    white-space: normal !important;
-}
-
-.botao-excluir {
-    padding: 7px 10px;
-    color: #FCA5A5;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 160ms ease;
-}
-
-.botao-excluir:hover {
-    background: rgba(239, 68, 68, 0.2);
-}
-
-/* ==============================
-   08. RODAPÉ
-============================== */
-
-.footer {
-    padding: 20px;
-    color: var(--second-text);
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    text-align: center;
-}
-
-.footer p + p {
-    margin-top: 3px;
-}
-
-/* ==============================
-   09. RESPONSIVIDADE
-============================== */
-
-@media (max-width: 850px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .visao-financeira canvas {
-        height: 230px;
+@media (max-width: 1080px) {
+    .painel-grade {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
-@media (max-width: 600px) {
-    .header {
-        padding: 27px 16px;
+@media (max-width: 800px) {
+    .app {
+        display: block;
     }
 
-    .container {
-        padding: 25px 15px 32px;
-        gap: 23px;
+    .lateral {
+        position: static;
+        height: auto;
+        padding: 14px 16px;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
     }
 
-    .cards-container {
-        grid-template-columns: 1fr;
+    .busca {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Evita o zoom automático do iOS ao focar um campo. */
+    input,
+    select {
+        font-size: 16px;
+    }
+
+    .chamada {
+        display: none;
+    }
+
+    .menu {
+        position: fixed;
+        z-index: 3;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        background: var(--cartao);
+        border-top: 1px solid var(--borda);
+    }
+
+    .menu a,
+    .menu a[aria-current="page"] {
+        min-height: 50px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        background: none;
+        border: 0;
+        font-size: 12px;
+    }
+
+    .botao-flutuante {
+        position: fixed;
+        z-index: 4;
+        bottom: calc(22px + env(safe-area-inset-bottom));
+        left: 50%;
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        color: #FFFFFF;
+        background: var(--primaria);
+        border: 4px solid var(--cartao);
+        border-radius: 50%;
+        transform: translateX(-50%);
+    }
+
+    .conteudo {
+        padding: 18px 16px 100px;
+    }
+
+    .mensagem {
+        bottom: 96px;
+    }
+}
+
+@media (max-width: 560px) {
+    .cards,
+    .painel-grade {
         gap: 12px;
     }
 
-    .card {
-        padding: 18px;
+    .cartao {
+        padding: 16px;
     }
 
-    .card p {
-        font-size: 24px;
+    .cartao.card > h2 {
+        padding-top: 12px;
+        font-size: 13px;
     }
 
-    .painel {
-        padding: 19px 16px;
+    .card-valor {
+        font-size: 18px;
     }
 
-    .nova-transacao form {
-        grid-template-columns: 1fr;
+    .card-nota {
+        font-size: 12px;
     }
 
-    .campo-data,
-    .botao-principal {
-        grid-column: auto;
+    .seletor-mes {
+        width: 100%;
+        justify-content: space-between;
     }
 
-    .history-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 5px;
+    .filtros {
+        width: 100%;
     }
 
-    .historico-transacoes table {
-        min-width: 650px;
+    .filtros label {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .filtros select {
+        width: 100%;
+    }
+
+    /* A tabela vira uma lista compacta, com a data abaixo do valor. */
+    .historico {
+        padding: 4px 14px;
+    }
+
+    .historico thead {
+        display: none;
+    }
+
+    .historico table,
+    .historico tbody,
+    .historico .linha-vazia,
+    .historico .linha-vazia td {
+        display: block;
+    }
+
+    .historico tr:not(.linha-vazia) {
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto 40px;
+        align-items: center;
+        column-gap: 8px;
+    }
+
+    .historico tr + tr {
+        border-top: 1px solid var(--borda);
+    }
+
+    .historico tr:not(.linha-vazia) td {
+        padding: 0;
+        border: 0;
+    }
+
+    .historico td:nth-child(1),
+    .historico td:nth-child(5) {
+        grid-row: 1 / span 2;
+    }
+
+    .historico td:nth-child(2) {
+        display: none;
+    }
+
+    .historico td:nth-child(3) {
+        grid-column: 2;
+        grid-row: 2;
+        color: var(--texto-2);
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .historico td:nth-child(4) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .historico td:nth-child(5) {
+        grid-column: 3;
     }
 }
